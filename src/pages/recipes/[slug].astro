@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleFooter from '../../components/ArticleFooter.astro';
+import { getCollection, render, type CollectionEntry, type GetStaticPaths } from 'astro:content';
+
+export const getStaticPaths = (async () => {
+  const recipes = await getCollection('recipes');
+  return recipes.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = { entry: CollectionEntry<'recipes'> };
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+
+const scoreLabels: Array<[keyof typeof data.score, string]> = [
+  ['reproducibility', '再現性'],
+  ['cost', 'コスト'],
+  ['safety', '安全性'],
+];
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  affiliate={data.affiliate}
+>
+  {data.affiliate && (
+    <p data-pr-disclosure>
+      <strong>【PR】</strong>本記事にはアフィリエイト広告（成果報酬型のリンク）が含まれます。
+      詳細は<a href="/disclosure/">広告表記について</a>をご覧ください。
+    </p>
+  )}
+
+  <article>
+    <h1>{data.title}</h1>
+    <p>{data.description}</p>
+
+    <dl class="detail">
+      <dt>目的</dt>
+      <dd>{data.purpose}</dd>
+
+      <dt>構成</dt>
+      <dd>{data.stack.join(' / ')}</dd>
+
+      <dt>設定の要点</dt>
+      <dd>{data.settings}</dd>
+
+      <dt>実測コスト</dt>
+      <dd>{data.measuredCost}</dd>
+
+      <dt>所要時間</dt>
+      <dd>{data.duration}</dd>
+
+      <dt>失敗と復旧</dt>
+      <dd>{data.failureRecovery}</dd>
+
+      <dt>動作確認日</dt>
+      <dd>{data.verifiedDate}</dd>
+    </dl>
+
+    {data.tags.length > 0 && (
+      <ul class="tag-list">
+        {data.tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+    )}
+
+    <h2>採点（暫定・実測前）</h2>
+    <p class="small muted">各項目 1〜5（5が最も良い）。数値の根拠は本文に記載します。実測前の採点は暫定値です。</p>
+    <div class="table-scroll">
+      <table class="score-table">
+        <thead>
+          <tr><th>項目</th><th>点</th></tr>
+        </thead>
+        <tbody>
+          {scoreLabels.map(([key, label]) => (
+            <tr>
+              <td>{label}</td>
+              <td><span class={`score-${data.score[key]}`}>{data.score[key]}</span> / 5</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>出典</h2>
+    <ul>
+      {data.sources.map((s) => (
+        <li>
+          <a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <ArticleFooter verifiedDate={data.verifiedDate} />
+  </article>
+</BaseLayout>
