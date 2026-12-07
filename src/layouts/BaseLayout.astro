@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  affiliate?: boolean;
+}
+
+const {
+  title,
+  description = 'AIエージェント運用の実践レシピと、学生の作業環境の実測ベンチを出典付きで集めるデータベース。',
+  affiliate = false,
+} = Astro.props;
+
+const nav = [
+  { href: '/recipes/', label: 'レシピ' },
+  { href: '/bench/', label: 'ベンチ' },
+  { href: '/pricing/', label: '料金' },
+  { href: '/about/', label: '運営者' },
+  { href: '/disclosure/', label: 'PR表記' },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => {
+  const base = href.replace(/\/$/, '');
+  return path === base || path.startsWith(base + '/');
+};
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | G2 Agent Lab</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body data-affiliate={affiliate ? 'true' : 'false'}>
+    <a class="skip" href="#main">本文へスキップ</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">G2 Agent Lab</a>
+        <nav aria-label="メインナビゲーション">
+          <ul>
+            {
+              nav.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>G2 Agent Lab — AIエージェント運用の実践DB</p>
+        <p>
+          <strong>価格・仕様について:</strong> 掲載している料金・上限・仕様は、各項目に記載した確認日時点の公式一次情報に基づきます。価格履歴は掲載していません。最新の条件は必ず出典リンク先の公式ページでご確認ください。
+        </p>
+        <p>
+          <strong>広告表記:</strong> 当サイトの一部ページにはアフィリエイト広告（PR）が含まれます。詳細は「広告表記（Disclosure）」をご覧ください。
+        </p>
+        <ul class="footer-links">
+          <li><a href="/about/">運営者・広告ポリシー</a></li>
+          <li><a href="/disclosure/">PR・広告表記</a></li>
+          <li><a href="/pricing/">料金トラッカー</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
