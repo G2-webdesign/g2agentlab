@@ -1,0 +1,19 @@
+{
+  "name": "g2agentlab",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check-pricing": "node scripts/check-pricing.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "check": "astro build && node scripts/preflight.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "astro": "^7.4.14",
+    "typescript": "^7.0.2"
+  }
+}
