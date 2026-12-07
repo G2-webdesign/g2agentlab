@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-07T11:04:52.069Z",
+  "results": [
+    {
+      "provider": "claude",
+      "name": "Claude（Anthropic）",
+      "url": "https://claude.com/ja/pricing",
+      "checkedAt": "2026-12-07T11:04:52.069Z",
+      "status": "初回取得",
+      "httpStatus": 200,
+      "hash": "b3e889e1b42d3f4114f9a6cad0ab5ed9a1a3bd597c36b7c0ce24a37d34886862",
+      "lastSuccessAt": "2026-12-07T11:04:52.069Z"
+    },
+    {
+      "provider": "opencode-go",
+      "name": "OpenCode Go",
+      "url": "https://opencode.ai/console/go",
+      "checkedAt": "2026-12-07T11:04:52.069Z",
+      "status": "初回取得",
+      "httpStatus": 200,
+      "hash": "aa75be05b162ccd054fef75363835c6eca939efec36ab4c93b574474b10e0c36",
+      "lastSuccessAt": "2026-12-07T11:04:52.069Z"
+    },
+    {
+      "provider": "gemini",
+      "name": "Google AI（Gemini）",
+      "url": "https://one.google.com/intl/ja_jp/about/google-ai-plans/",
+      "checkedAt": "2026-12-07T11:04:52.069Z",
+      "status": "初回取得",
+      "httpStatus": 200,
+      "hash": "31680a2c23bfdd9a4121c2e451dd30e4fc7c619779673125d4194c6f6d89ea3f",
+      "lastSuccessAt": "2026-12-07T11:04:52.069Z"
+    },
+    {
+      "provider": "cursor",
+      "name": "Cursor（The X Subscription）",
+      "url": "https://grok.com/pricing",
+      "checkedAt": "2026-12-07T11:04:52.069Z",
+      "status": "初回取得",
+      "httpStatus": 200,
+      "hash": "b585dcdb5713f6e15bc1970de4d58e1608f151a0f6b9fe560d6dc2600fa88400",
+      "lastSuccessAt": "2026-12-07T11:04:52.069Z"
+    },
+    {
+      "provider": "chatgpt",
+      "name": "ChatGPT（OpenAI）",
+      "url": "https://chatgpt.com/pricing",
+      "checkedAt": "2026-12-07T11:04:52.069Z",
+      "status": "初回取得",
+      "httpStatus": 200,
+      "hash": "67b82b7a8f2378257333eba45c6879b4a28f88245f8536fd0404cf4d67dcb791",
+      "lastSuccessAt": "2026-12-07T11:04:52.069Z"
+    },
+    {
+      "provider": "github-copilot",
+      "name": "GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/get-started/plans",
+      "checkedAt": "2026-12-07T11:04:52.069Z",
+      "status": "初回取得",
+      "httpStatus": 200,
+      "hash": "a942e9f5c507dcde571dc35bd92c7c5685b0531a8b5bffd26ea8673430fc8fab",
+      "lastSuccessAt": "2026-12-07T11:04:52.069Z"
+    }
+  ]
+}
