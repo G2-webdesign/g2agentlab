@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleFooter from '../../components/ArticleFooter.astro';
+import { getCollection, render, type CollectionEntry, type GetStaticPaths } from 'astro:content';
+
+export const getStaticPaths = (async () => {
+  const bench = await getCollection('bench');
+  return bench.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = { entry: CollectionEntry<'bench'> };
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description ?? `${data.product} の実測ベンチ。`}
+  affiliate={data.affiliate}
+>
+  {data.affiliate && (
+    <p data-pr-disclosure>
+      <strong>【PR】</strong>本記事にはアフィリエイト広告（成果報酬型のリンク）が含まれます。
+      詳細は<a href="/disclosure/">広告表記について</a>をご覧ください。
+    </p>
+  )}
+
+  <article>
+    <h1>{data.title}</h1>
+    {data.description && <p>{data.description}</p>}
+
+    <dl class="detail">
+      <dt>製品</dt>
+      <dd>{data.product}</dd>
+      <dt>動作確認日</dt>
+      <dd>{data.verifiedDate}</dd>
+    </dl>
+
+    <h2>実測値</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>値</th>
+            <th>単位</th>
+            <th>計測方法</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.measured.map((m) => (
+            <tr>
+              <td>{m.name}</td>
+              <td>{m.value}</td>
+              <td>{m.unit || '—'}</td>
+              <td>{m.method}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>出典</h2>
+    <ul>
+      {data.sources.map((s) => (
+        <li>
+          <a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <ArticleFooter verifiedDate={data.verifiedDate} />
+  </article>
+</BaseLayout>
