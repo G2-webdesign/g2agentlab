@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const recipes = (await getCollection('recipes')).sort((a, b) =>
+  b.data.verifiedDate.localeCompare(a.data.verifiedDate)
+);
+---
+
+<BaseLayout
+  title="レシピ一覧"
+  description="AIエージェント運用の実践レシピ一覧。目的・構成・失敗と復旧・出典をまとめています。"
+>
+  <h1>レシピ一覧</h1>
+  <p>
+    AIエージェントを実運用する際の設定構成、モデル分担、失敗時の復旧手順を1件ずつまとめています。すべてのレシピは運営者の実ログに基づいており、未計測のコストや時間は「未計測」と明記しています。
+  </p>
+
+  {recipes.length === 0 ? (
+    <p class="muted">まだレシピがありません。</p>
+  ) : (
+    <ul class="card-list">
+      {recipes.map((entry) => (
+        <li class="card">
+          <h2>
+            <a href={`/recipes/${entry.id}/`}>{entry.data.title}</a>
+          </h2>
+          <p>{entry.data.description}</p>
+          <ul class="meta">
+            <li>実測コスト: {entry.data.measuredCost}</li>
+            <li>所要時間: {entry.data.duration}</li>
+            <li>確認日: {entry.data.verifiedDate}</li>
+            {entry.data.affiliate && <li><span class="badge">PRを含む</span></li>}
+          </ul>
+          {entry.data.tags.length > 0 && (
+            <ul class="tag-list">
+              {entry.data.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  )}
+</BaseLayout>
