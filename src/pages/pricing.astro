@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import pricing from '../data/pricing.json';
+import checks from '../data/pricing-checks.json';
+
+const checkedAt: string | null = checks.generatedAt ?? null;
+const resultByProvider = new Map(
+  (Array.isArray(checks.results) ? checks.results : []).map((r: any) => [r.provider, r])
+);
+
+const fmt = (iso: string | null) => (iso ? iso.replace('T', ' ').replace(/\.\d+Z$/, ' UTC') : '未取得');
+const lastSuccessAt = (result: any) => {
+  const value =
+    result?.lastSuccessAt ??
+    (result && result.status !== '届かなかった' ? result.checkedAt : null);
+  return typeof value === 'string' ? fmt(value) : '未取得';
+};
+---
+
+<BaseLayout
+  title="料金トラッカー"
+  description="Claude / OpenCode Go / Gemini / Cursor のプラン・価格・上限のトラッカー。数値は人間が公式ページで確認した値のみを掲載します。"
+>
+  <h1>料金トラッカー</h1>
+  <p>
+    主要AIサービスの個人向けプラン、月額・年額、利用上限、学割条件を公式ページから確認して一覧化しています。価格や上限は変更されることがあるため、各行の確認日と出典URLをあわせてご確認ください。
+  </p>
+
+  <p class="callout" data-pricing-updated={checkedAt ?? 'none'}>
+    <strong>公式ページ巡回日時:</strong> {fmt(checkedAt)}
+    <br />
+    公式ページの取得チェック結果です。取得に失敗した場合は「届かなかった」と記録し、数値は更新しません。
+    価格そのものは人間が公式ページで確認した日を「価格確認日」に記録します。
+  </p>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>サービス</th>
+          <th>プラン</th>
+          <th>価格</th>
+          <th>上限</th>
+          <th>価格確認日（人間確認）</th>
+          <th>出典</th>
+        </tr>
+      </thead>
+      <tbody>
+        {pricing.providers.map((provider) => {
+          const result = resultByProvider.get(provider.id);
+          const plans = provider.plans.length > 0 ? provider.plans : [{ name: '—', price: null, limit: null }];
+          return plans.map((plan, i) => (
+            <tr>
+              {i === 0 && (
+                <td rowspan={plans.length}>
+                  <strong>{provider.name}</strong>
+                  {result && (
+                    <>
+                      <br />
+                      <span class="badge">{result.status}</span>
+                      <br />
+                      <span class="small muted">最終成功: {lastSuccessAt(result)}</span>
+                    </>
+                  )}
+                </td>
+              )}
+              <td>{plan.name}</td>
+              <td>{plan.price == null ? '未確認' : plan.price}</td>
+              <td>{plan.limit == null ? '未確認' : plan.limit}</td>
+              <td>{provider.confirmedDate ?? '未確認'}</td>
+              {i === 0 && (
+                <td rowspan={plans.length}>
+                  <a href={provider.sourceUrl} rel="noopener noreferrer" target="_blank">
+                    公式ページ
+                  </a>
+                </td>
+              )}
+            </tr>
+          ));
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="small muted">
+    {pricing.note}
+  </p>
+
+  <h2>免責事項</h2>
+  <p class="small">
+    価格・プラン・上限は変更されることがあります。最新かつ正確な情報は必ず各サービスの公式ページでご確認ください。
+    本ページの価格は人間が公式ページで確認した時点のものであり、契約・支払いの判断は利用者の責任で行ってください。
+    巡回に失敗したサービスは「届かなかった」と表示し、過去に取得した数値をそのまま残しています。
+  </p>
+</BaseLayout>
