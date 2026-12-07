@@ -1,0 +1,33 @@
+name: Pricing check
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  pricing-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch official pricing pages and detect changes
+        run: npm run check-pricing
+      - name: Open PR when pricing pages changed
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: pricing-check/update
+          title: "料金トラッカー: 公式ページの変更を検知"
+          body: |
+            料金トラッカーの巡回で公式ページのハッシュ変化を検知しました。
+            src/data/pricing-checks.json の差分を確認し、価格・上限が変わっていたら公式ページを人間が確認して src/data/pricing.json を更新してください。
+          commit-message: "chore: pricing check update"
+          add-paths: src/data/pricing-checks.json
