@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const bench = (await getCollection('bench')).sort((a, b) =>
+  b.data.verifiedDate.localeCompare(a.data.verifiedDate)
+);
+---
+
+<BaseLayout
+  title="ベンチ一覧"
+  description="学生の作業環境の実測ベンチ一覧。製品・実測項目・計測方法・出典をまとめています。"
+>
+  <h1>実測ベンチ</h1>
+  <p>
+    学生の作業環境（ノートPC、外付けキーボード、周辺機器）について、実際に計測したデータと現在価格を記録しています。カタログスペックの転記ではなく、再現可能な計測手順と実測値を中心に掲載します。
+  </p>
+
+  {bench.length === 0 ? (
+    <p class="muted">まだベンチがありません。</p>
+  ) : (
+    <ul class="card-list">
+      {bench.map((entry) => (
+        <li class="card">
+          <h2>
+            <a href={`/bench/${entry.id}/`}>{entry.data.title}</a>
+          </h2>
+          <p>{entry.data.product}</p>
+          <ul class="meta">
+            <li>確認日: {entry.data.verifiedDate}</li>
+            <li>
+              計測項目: {entry.data.measured.length} 件（
+              {entry.data.measured.filter((m) => m.value === '計測予定').length} 件が計測予定）
+            </li>
+            {entry.data.affiliate && <li><span class="badge">PRを含む</span></li>}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  )}
+</BaseLayout>
