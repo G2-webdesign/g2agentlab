@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import pricingData from '../data/pricing.json';
+import pricingChecks from '../data/pricing-checks.json';
+
+const recipes = (await getCollection('recipes')).sort((a, b) =>
+  b.data.verifiedDate.localeCompare(a.data.verifiedDate)
+);
+const bench = (await getCollection('bench')).sort((a, b) =>
+  b.data.verifiedDate.localeCompare(a.data.verifiedDate)
+);
+
+const latestRecipes = recipes.slice(0, 3);
+const providerCount = pricingData.providers.length;
+const checkedAt = pricingChecks.generatedAt;
+const unresolved = pricingData.providers.reduce(
+  (n, p) => n + (p.plans || []).filter((pl) => pl.price == null).length,
+  0
+);
+
+const isMeasuredNumber = (value: string) =>
+  value.trim() !== '' && Number.isFinite(Number(value));
+const benchStatus = (entry: (typeof bench)[number]) =>
+  entry.data.measured.every((m) => isMeasuredNumber(m.value))
+    ? '実測値あり'
+    : '未計測を含む';
+---
+
+<BaseLayout
+  title="限られた予算で回す、AIエージェント実践ログ"
+  description="高騰しがちなAIサブスクとAPIコストをどう分担し、どう復旧するか。現役学生の個人開発者が実際に動かしたエージェント構成、公式確認済みの料金・学割一覧、手元PC・周辺機器の実測ベンチをまとめています。"
+>
+  {/*
+    ヒーロー文案: G05 案B（2026-12-07に運営者が選択）。
+    差し替え方法: 下の h1 と説明文 <p> を、案A または案C の見出し・説明文に置き換える。
+
+    案A（実測と再現性を前面に出す）
+    見出し: AIエージェント運用の実践データベース
+    説明文: Claude Code、OpenCode、Orcaなどの構成レシピを、実測コスト・失敗と復旧手順・公式出典つきで公開しています。主要AIサービスの料金・上限トラッカーと、学生の作業環境ベンチもすべて確認日つきで更新します。
+
+    案C（検証済み情報への信頼性を軸にする）
+    見出し: 推測を書かない、AI運用レシピと実測ベンチ
+    説明文: 「動く構成」と「今の料金」を一次情報だけで整理する技術メモです。実働確認したエージェント運用の設定・つまずきポイント、公式ページから取得したサービス料金表、作業環境の実測記録を蓄積しています。
+  */}
+  <h1>限られた予算で回す、AIエージェント実践ログ</h1>
+  <p>
+    高騰しがちなAIサブスクとAPIコストをどう分担し、どう復旧するか。現役学生の個人開発者が実際に動かしたエージェント構成、公式確認済みの料金・学割一覧、手元PC・周辺機器の実測ベンチをまとめています。
+  </p>
+
+  <p class="callout">
+    価格は人間が公式ページで確認した値、数値は実測値のみを掲載します。まだ取れていない値は
+    「未計測」「未確認」とそのまま表記し、推定値で埋めません。
+  </p>
+
+  <h2>最新レシピ</h2>
+  {latestRecipes.length === 0 ? (
+    <p class="muted">まだレシピがありません。</p>
+  ) : (
+    <ul class="card-list">
+      {latestRecipes.map((entry) => (
+        <li class="card">
+          <h3>
+            <a href={`/recipes/${entry.id}/`}>{entry.data.title}</a>
+          </h3>
+          <p>{entry.data.description}</p>
+          <ul class="meta">
+            <li>実測コスト: {entry.data.measuredCost}</li>
+            <li>所要時間: {entry.data.duration}</li>
+            <li>確認日: {entry.data.verifiedDate}</li>
+          </ul>
+        </li>
+      ))}
+    </ul>
+  )}
+  <p class="small"><a href="/recipes/">レシピ一覧へ</a></p>
+
+  <h2>実測ベンチ</h2>
+  {bench.length === 0 ? (
+    <p class="muted">まだベンチがありません。</p>
+  ) : (
+    <ul class="card-list">
+      {bench.map((entry) => (
+        <li class="card">
+          <h3>
+            <a href={`/bench/${entry.id}/`}>{entry.data.title}</a>
+          </h3>
+          <p>{entry.data.product}</p>
+          <ul class="meta">
+            <li>確認日: {entry.data.verifiedDate}</li>
+            <li>状態: {benchStatus(entry)}</li>
+          </ul>
+        </li>
+      ))}
+    </ul>
+  )}
+  <p class="small"><a href="/bench/">ベンチ一覧へ</a></p>
+
+  <h2>料金トラッカー要約</h2>
+  <p data-pricing-updated={checkedAt ?? 'none'}>
+    対象 {providerCount} サービス。公式ページ巡回日時:
+    <strong>{checkedAt ? checkedAt : '未取得（check-pricing 未実行）'}</strong>。
+    {unresolved > 0
+      ? `${unresolved} 件のプラン価格が未確認です。公式ページで確認して更新します。`
+      : 'プラン価格は確認済みです。'}
+  </p>
+  <p class="small">
+    <a href="/pricing/">料金トラッカーを見る</a>
+  </p>
+</BaseLayout>
