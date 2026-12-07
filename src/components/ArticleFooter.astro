@@ -1,0 +1,32 @@
+---
+interface Props {
+  verifiedDate: string;
+}
+
+const { verifiedDate } = Astro.props;
+---
+
+<section class="article-footer">
+  <h2>この記事の情報について</h2>
+  <ul>
+    <li>
+      <strong>出典の見方</strong>: 本文中の数値・仕様・料金は、すべて「出典」セクションに記載した公式ページまたは運営者の実測ログに基づきます。「未確認」「未計測」とある項目は、確認でき次第アップデートします。
+    </li>
+    <li>
+      <strong>誤情報・リンク切れの連絡</strong>: 記載内容の誤り、料金変更、リンク切れにお気づきの場合は、お問い合わせフォーム（またはGitHub Issues：[リンク設置予定]）よりお知らせください。確認のうえ修正します。
+    </li>
+  </ul>
+
+  <h2>更新履歴</h2>
+  <ul>
+    {verifiedDate === '未確認' ? (
+      <li>初版公開（確認日未確認）</li>
+    ) : (
+      <li>{verifiedDate}: 初版公開（公式一次情報・実測ログを確認）</li>
+    )}
+  </ul>
+  {/*
+    変更履歴を追加するときは、上記の ul に次の形式で1行ずつ追記する。
+    <li>YYYY-MM-DD: [変更箇所と理由を1行で記載]</li>
+  */}
+</section>
