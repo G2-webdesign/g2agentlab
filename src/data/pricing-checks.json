@@ -1,65 +1,65 @@
 {
-  "generatedAt": "2026-12-07T11:04:52.069Z",
+  "generatedAt": "2026-12-12T13:50:15.138Z",
   "results": [
     {
       "provider": "claude",
       "name": "Claude（Anthropic）",
       "url": "https://claude.com/ja/pricing",
-      "checkedAt": "2026-12-07T11:04:52.069Z",
-      "status": "初回取得",
+      "checkedAt": "2026-12-12T13:50:15.138Z",
+      "status": "変化あり",
       "httpStatus": 200,
-      "hash": "b3e889e1b42d3f4114f9a6cad0ab5ed9a1a3bd597c36b7c0ce24a37d34886862",
-      "lastSuccessAt": "2026-12-07T11:04:52.069Z"
+      "hash": "226734fb1a0ead93a5b6a00dbf523839a6e0512d52a3113a0cdfb8acf35eb664",
+      "lastSuccessAt": "2026-12-12T13:50:15.138Z"
     },
     {
       "provider": "opencode-go",
       "name": "OpenCode Go",
       "url": "https://opencode.ai/console/go",
-      "checkedAt": "2026-12-07T11:04:52.069Z",
-      "status": "初回取得",
+      "checkedAt": "2026-12-12T13:50:15.138Z",
+      "status": "変化あり",
       "httpStatus": 200,
-      "hash": "aa75be05b162ccd054fef75363835c6eca939efec36ab4c93b574474b10e0c36",
-      "lastSuccessAt": "2026-12-07T11:04:52.069Z"
+      "hash": "466a7b5c91a059e43223927b4608546912cbc8fcc12f39fc287767af516c889f",
+      "lastSuccessAt": "2026-12-12T13:50:15.138Z"
     },
     {
       "provider": "gemini",
       "name": "Google AI（Gemini）",
       "url": "https://one.google.com/intl/ja_jp/about/google-ai-plans/",
-      "checkedAt": "2026-12-07T11:04:52.069Z",
-      "status": "初回取得",
+      "checkedAt": "2026-12-12T13:50:15.138Z",
+      "status": "変化あり",
       "httpStatus": 200,
-      "hash": "31680a2c23bfdd9a4121c2e451dd30e4fc7c619779673125d4194c6f6d89ea3f",
-      "lastSuccessAt": "2026-12-07T11:04:52.069Z"
+      "hash": "0c0fdd47149cae90b67f7602ee23f5582a6867dc9437fdf9dbe3bf45938ab612",
+      "lastSuccessAt": "2026-12-12T13:50:15.138Z"
     },
     {
       "provider": "cursor",
       "name": "Cursor（The X Subscription）",
       "url": "https://grok.com/pricing",
-      "checkedAt": "2026-12-07T11:04:52.069Z",
-      "status": "初回取得",
+      "checkedAt": "2026-12-12T13:50:15.138Z",
+      "status": "変化あり",
       "httpStatus": 200,
-      "hash": "b585dcdb5713f6e15bc1970de4d58e1608f151a0f6b9fe560d6dc2600fa88400",
-      "lastSuccessAt": "2026-12-07T11:04:52.069Z"
+      "hash": "00f75632ba8c3c25e518602fc62c537ad8dac2435c912034dd14266e845f6da4",
+      "lastSuccessAt": "2026-12-12T13:50:15.138Z"
     },
     {
       "provider": "chatgpt",
       "name": "ChatGPT（OpenAI）",
       "url": "https://chatgpt.com/pricing",
-      "checkedAt": "2026-12-07T11:04:52.069Z",
-      "status": "初回取得",
+      "checkedAt": "2026-12-12T13:50:15.138Z",
+      "status": "変化あり",
       "httpStatus": 200,
-      "hash": "67b82b7a8f2378257333eba45c6879b4a28f88245f8536fd0404cf4d67dcb791",
-      "lastSuccessAt": "2026-12-07T11:04:52.069Z"
+      "hash": "932aa48105821881d59ebe2f2c298282908419b3d3a95b0a2b5b5e8a55fb5748",
+      "lastSuccessAt": "2026-12-12T13:50:15.138Z"
     },
     {
       "provider": "github-copilot",
       "name": "GitHub Copilot",
       "url": "https://docs.github.com/en/copilot/get-started/plans",
-      "checkedAt": "2026-12-07T11:04:52.069Z",
-      "status": "初回取得",
+      "checkedAt": "2026-12-12T13:50:15.138Z",
+      "status": "変化あり",
       "httpStatus": 200,
-      "hash": "a942e9f5c507dcde571dc35bd92c7c5685b0531a8b5bffd26ea8673430fc8fab",
-      "lastSuccessAt": "2026-12-07T11:04:52.069Z"
+      "hash": "7ac8a4043c4905647e9d3a8a1a2689794430bc57352819bda755dd3dfb2c7076",
+      "lastSuccessAt": "2026-12-12T13:50:15.138Z"
     }
   ]
 }
